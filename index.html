@@ -1,0 +1,123 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سقف (نسخة تجريبية)</title>
+<style>
+:root{--bg:#F8F3EA;--card:#FFFDF9;--ink:#211C16;--muted:#8B8073;--line:#E8DFD0;--accent:#B0713F;--soft:#EFDCC7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:110px}
+.demo{background:var(--ink);color:#F8F3EA;font-size:12px;text-align:center;padding:7px 10px}
+.wrap{padding:18px 20px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.mark{width:36px;height:36px;border-radius:11px;background:var(--ink);color:#F8F3EA;display:flex;align-items:center;justify-content:center;font-weight:900}
+.brand b{font-size:20px}.brand small{display:block;color:var(--muted);font-size:11px}
+h1{font-size:26px;line-height:1.3;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.hero{background:linear-gradient(135deg,#B0713F,#8E5628);color:#FFF8EE;border-radius:24px;padding:22px;margin-bottom:12px}
+.hero h2{font-size:24px}.hero p{opacity:.88;font-size:13px;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;text-align:right}
+.card .im{height:90px}.card .bd{padding:11px 13px}.card b{font-size:14px}.card small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.card.sel{outline:2px solid var(--accent);outline-offset:-2px}
+.g1{background:linear-gradient(140deg,#F5E6D2,#E2C1A0 60%,#CBA37F)}.g2{background:linear-gradient(140deg,#CE9563,#7A5238)}.g3{background:linear-gradient(140deg,#DCD8D1,#8A8781)}.g4{background:linear-gradient(140deg,#EBCB74,#B0713F)}
+h3{font-size:15px;margin:20px 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.chip.on{background:var(--ink);color:#FFF8EE;border-color:var(--ink)}
+.day{flex:1;min-width:70px;text-align:center;padding:10px 4px}
+.day i{display:block;font-style:normal;font-size:18px;color:var(--ink)}.day span{display:block;font-size:10px;color:#6F8062;margin-top:2px}
+.gear{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;margin-bottom:10px;cursor:pointer}
+.gear .im{width:56px;height:56px;border-radius:14px;flex:none}.gear .mid{flex:1}.gear b{font-size:14px}.gear small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.ok{color:#5C7150;font-size:11px;font-weight:700}.no{color:#A79C8C;font-size:11px;font-weight:700}
+.gear.off{opacity:.55;cursor:not-allowed}
+.tick{width:30px;height:30px;border-radius:10px;border:1.5px solid #DCD2C1;display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:800}
+.gear.on .tick{background:var(--accent);border-color:var(--accent);color:#fff}
+.pz{font-size:12px;font-weight:800;margin-bottom:6px;text-align:left}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 18px;margin-bottom:12px}
+.ln{display:flex;justify-content:space-between;padding:10px 0;font-size:14px;border-bottom:1px solid var(--line)}.ln:last-child{border:0}
+.ln span:first-child{color:var(--muted)}
+.tot{font-size:18px;font-weight:900;color:var(--accent)}
+.note{background:#F2EADC;border-radius:14px;padding:12px 14px;font-size:12px;color:#6E6152;line-height:1.7}
+.bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(255,253,249,.97);border-top:1px solid var(--line);padding:12px 20px 18px;display:flex;align-items:center;gap:14px}
+.sum{font-size:12px;color:var(--muted);font-weight:700}.sum b{display:block;font-size:15px;color:var(--ink)}
+.btn{flex:1;height:52px;border:0;border-radius:16px;background:var(--accent);color:#FFF8EE;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);flex:0 0 52px;font-size:20px}
+.screen{display:none}.screen.on{display:block}
+.done{text-align:center;padding:50px 10px}.done .big{font-size:54px}
+</style>
+</head>
+<body>
+<div class="demo">نسخة تجريبية للفكرة فقط. الأسماء والأسعار والمواعيد أمثلة، ومفيش حجز حقيقي بيتم.</div>
+
+<div class="screen on" id="s1"><div class="wrap">
+ <div class="brand"><div class="mark">س</div><div><b>سقف</b><small>مونتاج ومعدات تحت سقف واحد</small></div></div>
+ <h1>اختار اللي محتاجه<br>وسيب الباقي علينا</h1><p class="sub">مونتاج وصور ومعدات من مكان واحد.</p>
+ <div class="hero"><h2>مونتاج</h2><p>اختار الستايل والمدة، وحدد مين يشتغل عليه</p></div>
+ <div class="grid">
+  <div class="card" onclick="go(3)"><div class="bd"><b>معدات</b><small>كاميرات وعدسات وفلاشات</small></div></div>
+  <div class="card" onclick="go(3)"><div class="bd"><b>المتاح بكرة</b><small>شوف اللي فاضي</small></div></div>
+ </div>
+ <h3>ستايلات المونتاج</h3>
+ <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+  <div class="card" onclick="go(2)"><div class="im g1" style="height:64px"></div><div class="bd"><b style="font-size:12px">كريمي باستيل</b></div></div>
+  <div class="card" onclick="go(2)"><div class="im g2" style="height:64px"></div><div class="bd"><b style="font-size:12px">سينمائي دافي</b></div></div>
+  <div class="card" onclick="go(2)"><div class="im g3" style="height:64px"></div><div class="bd"><b style="font-size:12px">أبيض وأسود</b></div></div>
+ </div>
+</div>
+<div class="bar"><button class="btn" onclick="go(2)">ابدأ الطلب</button></div></div>
+
+<div class="screen" id="s2"><div class="wrap">
+ <h1>اختار الستايل</h1><p class="sub">كل ستايل له لوك ومعالجة لون مختلفة.</p>
+ <div class="grid" id="styles"></div>
+ <h3>مدة الفيديو</h3><div class="row" id="durs"></div>
+</div>
+<div class="bar"><button class="btn ghost" onclick="go(1)">›</button><div class="sum">المجموع المبدئي<b id="t2">0 ج</b></div><button class="btn" onclick="go(3)">كمّل للمعدات</button></div></div>
+
+<div class="screen" id="s3"><div class="wrap">
+ <h1>المتاح في اليوم</h1><p class="sub">اختار اليوم وشوف اللي فاضي</p>
+ <div class="row" id="days"></div>
+ <h3>المعدات</h3><div id="gears"></div>
+</div>
+<div class="bar"><button class="btn ghost" onclick="go(2)">›</button><div class="sum"><span id="gc">0</span> مختار<b id="t3">0 ج</b></div><button class="btn" onclick="go(4)">كمّل</button></div></div>
+
+<div class="screen" id="s4"><div class="wrap">
+ <h1>راجع الطلب</h1><p class="sub">ده عرض تجريبي، مفيش دفع.</p>
+ <div class="sheet" id="sum"></div>
+ <div class="note">العربون بيأكد الحجز، والباقي يوم التسليم. (مثال للشكل بس)</div>
+</div>
+<div class="bar"><button class="btn ghost" onclick="go(3)">›</button><button class="btn" onclick="go(5)">أكد الحجز (تجريبي)</button></div></div>
+
+<div class="screen" id="s5"><div class="wrap done"><div class="big">✓</div><h1>تمام، ده شكل التأكيد</h1><p class="sub">النسخة دي للتجربة، ومفيش حاجة اتحجزت فعلاً.</p></div>
+<div class="bar"><button class="btn" onclick="reset()">ابدأ من الأول</button></div></div>
+
+<script>
+var STY=[["كريمي باستيل",350,"g1"],["سينمائي دافي",450,"g2"],["أبيض وأسود",400,"g3"],["ريلز سريع",300,"g4"]];
+var DUR=[5,10,20];
+var DAYS=[["سبت",28,2],["أحد",29,3],["اتنين",30,1],["تلات",1,4]];
+var GEAR=[["Sony A7 IV","بودي + بطاريتين",600,"g2",1],["عدسة 35mm f/1.4","Sony GM",350,"g1",1],["Godox AD200 Pro","فلاش + ستاند",250,"g3",0],["Sony FX3","بودي + cage",1200,"g4",1]];
+var st={s:0,d:1,day:1,g:{}};
+function $(i){return document.getElementById(i)}
+function fmt(n){return n.toLocaleString("en-US")+" ج"}
+function edit(){return STY[st.s][1]*DUR[st.d]}
+function gearTotal(){var t=0;GEAR.forEach(function(g,i){if(st.g[i])t+=g[2]});return t}
+function render(){
+ $("styles").innerHTML=STY.map(function(x,i){return '<div class="card'+(i==st.s?' sel':'')+'" onclick="st.s='+i+';render()"><div class="im '+x[2]+'"></div><div class="bd"><b>'+x[0]+'</b><small>من '+x[1]+' ج / دقيقة</small></div></div>'}).join("");
+ $("durs").innerHTML=DUR.map(function(x,i){return '<div class="chip'+(i==st.d?' on':'')+'" onclick="st.d='+i+';render()">'+x+' دقايق</div>'}).join("");
+ $("t2").textContent=fmt(edit());
+ $("days").innerHTML=DAYS.map(function(x,i){return '<div class="chip day'+(i==st.day?' on':'')+'" onclick="st.day='+i+';render()">'+x[0]+'<i>'+x[1]+'</i><span>'+x[2]+' متاح</span></div>'}).join("");
+ $("gears").innerHTML=GEAR.map(function(g,i){var off=!g[4]||(st.day==2&&i==3);return '<div class="gear'+(off?' off':'')+(st.g[i]&&!off?' on':'')+'" '+(off?'':'onclick="st.g['+i+']=!st.g['+i+'];render()"')+'><div class="im '+g[3]+'"></div><div class="mid"><b>'+g[0]+'</b><small>'+g[1]+'</small><span class="'+(off?'no':'ok')+'">● '+(off?'محجوز':'متاح')+'</span></div><div><div class="pz">'+g[2].toLocaleString("en-US")+' ج/يوم</div><div class="tick">'+(st.g[i]&&!off?'✓':'+')+'</div></div></div>'}).join("");
+ var n=0;GEAR.forEach(function(g,i){if(st.g[i])n++});
+ $("gc").textContent=n;$("t3").textContent=fmt(gearTotal());
+ var tot=edit()+gearTotal();
+ var rows='<div class="ln"><span>الستايل</span><span>'+STY[st.s][0]+'</span></div><div class="ln"><span>المدة</span><span>'+DUR[st.d]+' دقايق</span></div><div class="ln"><span>اليوم</span><span>'+DAYS[st.day][0]+' '+DAYS[st.day][1]+'</span></div>';
+ GEAR.forEach(function(g,i){if(st.g[i])rows+='<div class="ln"><span>'+g[0]+'</span><span>'+fmt(g[2])+'</span></div>'});
+ rows+='<div class="ln"><span>مونتاج</span><span>'+fmt(edit())+'</span></div><div class="ln"><b>الإجمالي</b><span class="tot">'+fmt(tot)+'</span></div><div class="ln"><span>عربون (20%)</span><span>'+fmt(Math.round(tot*0.2))+'</span></div>';
+ $("sum").innerHTML=rows;
+}
+function go(n){for(var i=1;i<=5;i++)$("s"+i).className="screen"+(i==n?" on":"");window.scrollTo(0,0);render()}
+function reset(){st={s:0,d:1,day:1,g:{}};go(1)}
+render();
+</script>
+</body></html>
